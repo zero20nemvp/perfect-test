@@ -1,0 +1,53 @@
+// SQLite Prisma schema. Lives behind L3 adapters; never imported by L1/L2.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Book {
+  id          String      @id
+  title       String
+  author      String
+  priceCents  Int
+  stock       Int
+  cartItems   CartItem[]
+  orderLines  OrderLine[]
+}
+
+model Cart {
+  id     String     @id
+  items  CartItem[]
+}
+
+model CartItem {
+  id      String @id @default(cuid())
+  cartId  String
+  bookId  String
+  qty     Int
+  cart    Cart   @relation(fields: [cartId], references: [id], onDelete: Cascade)
+  book    Book   @relation(fields: [bookId], references: [id])
+
+  @@unique([cartId, bookId])
+}
+
+model Order {
+  id         String      @id
+  cartId     String
+  totalCents Int
+  createdAt  DateTime
+  lines      OrderLine[]
+}
+
+model OrderLine {
+  id             String @id @default(cuid())
+  orderId        String
+  bookId         String
+  qty            Int
+  unitPriceCents Int
+  order          Order  @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  book           Book   @relation(fields: [bookId], references: [id])
+}

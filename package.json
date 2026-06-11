@@ -1,0 +1,24 @@
+{
+  "name": "perfect-test",
+  "module": "src/cli/main.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "cli": "bun run src/cli/main.ts",
+    "test": "bun test",
+    "coverage": "bun test --coverage --coverage-reporter=text"
+  },
+  "devDependencies": {
+    "@prisma/client": "^7.8.0",
+    "@types/bun": "latest",
+    "prisma": "^7.8.0"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@libsql/client": "^0.17.3",
+    "@prisma/adapter-libsql": "^7.8.0",
+    "zod": "^4.4.3"
+  }
+}
